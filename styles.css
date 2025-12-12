@@ -1,0 +1,386 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --led-off: #1a1a2e;
+    --led-on: #00ff88;
+    --led-on-bright: #00ffaa;
+    --led-dim: #004d1a;
+    --bg-dark: #0f0f1e;
+    --bg-darker: #0a0a14;
+    --accent: #00ff88;
+    --accent-bright: #00ffaa;
+    --text-primary: #e0e0e0;
+    --text-secondary: #888888;
+    --border-color: #004d1a;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Courier New', monospace;
+    background: linear-gradient(135deg, var(--bg-darker) 0%, var(--bg-dark) 100%);
+    color: var(--text-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header & Logo */
+.header {
+    text-align: center;
+    margin-bottom: 3rem;
+    animation: glow-in 0.8s ease-out;
+}
+
+.led-logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.led-logo h1 {
+    font-size: 2.5rem;
+    letter-spacing: 0.3em;
+    color: var(--accent-bright);
+    text-shadow: 0 0 20px var(--accent), 0 0 40px var(--accent);
+    font-weight: bold;
+}
+
+.led-logo .dot-grid {
+    width: 200px;
+    height: 100px;
+}
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+}
+
+/* Section Styling */
+section {
+    background: rgba(26, 26, 46, 0.5);
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    padding: 2rem;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px rgba(0, 255, 136, 0.1), inset 0 0 20px rgba(0, 255, 136, 0.05);
+}
+
+h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    color: var(--accent-bright);
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    font-weight: bold;
+}
+
+/* LED Grid */
+.grid-container {
+    display: flex;
+    justify-content: center;
+    margin: 1.5rem 0;
+}
+
+.dot-grid {
+    display: grid;
+    gap: 8px;
+    padding: 2rem;
+    background: rgba(15, 15, 30, 0.8);
+    border: 2px solid var(--border-color);
+    border-radius: 4px;
+    grid-template-columns: repeat(16, 1fr);
+    animation: fade-in 0.6s ease-out;
+}
+
+.led-logo .dot-grid {
+    grid-template-columns: repeat(10, 1fr);
+    grid-template-rows: repeat(5, 1fr);
+    gap: 4px;
+    padding: 1rem;
+    width: 200px;
+    height: 100px;
+    margin-bottom: 1rem;
+}
+
+.led {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: var(--led-off);
+    border: 2px solid var(--border-color);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    box-shadow: inset 0 0 3px rgba(0, 0, 0, 0.8);
+    position: relative;
+}
+
+.led:hover {
+    border-color: var(--accent);
+    box-shadow: inset 0 0 3px rgba(0, 0, 0, 0.8), 0 0 8px var(--accent);
+}
+
+.led.active {
+    background-color: var(--led-on);
+    border-color: var(--accent-bright);
+    box-shadow: 0 0 15px var(--led-on), inset 0 0 5px rgba(255, 255, 255, 0.3);
+    animation: pulse-led 0.6s ease-in-out;
+}
+
+.led.active::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 8px;
+    height: 8px;
+    background-color: rgba(255, 255, 255, 0.4);
+    border-radius: 50%;
+}
+
+.led.dimmed {
+    background-color: var(--led-dim);
+    border-color: var(--border-color);
+    box-shadow: 0 0 5px rgba(0, 255, 136, 0.3), inset 0 0 3px rgba(0, 0, 0, 0.8);
+}
+
+/* Text Grid */
+#text-grid {
+    grid-template-columns: repeat(16, 1fr);
+    min-height: 300px;
+}
+
+.text-input-group {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    justify-content: center;
+}
+
+#text-input {
+    padding: 0.8rem 1rem;
+    background: rgba(0, 255, 136, 0.1);
+    border: 2px solid var(--accent);
+    border-radius: 4px;
+    color: var(--accent-bright);
+    font-family: 'Courier New', monospace;
+    font-size: 1rem;
+    width: 250px;
+}
+
+#text-input::placeholder {
+    color: var(--text-secondary);
+}
+
+#text-input:focus {
+    outline: none;
+    box-shadow: 0 0 20px var(--accent);
+}
+
+/* Control Buttons */
+.controls {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.button-group {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 1rem;
+}
+
+.control-btn, #render-text-btn {
+    padding: 0.8rem 1.5rem;
+    background: linear-gradient(135deg, rgba(0, 255, 136, 0.2), rgba(0, 255, 170, 0.1));
+    border: 2px solid var(--accent);
+    border-radius: 4px;
+    color: var(--accent-bright);
+    font-family: 'Courier New', monospace;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: bold;
+}
+
+.control-btn:hover, #render-text-btn:hover {
+    background: linear-gradient(135deg, rgba(0, 255, 136, 0.4), rgba(0, 255, 170, 0.2));
+    box-shadow: 0 0 20px var(--accent), inset 0 0 10px rgba(0, 255, 136, 0.1);
+    transform: translateY(-2px);
+}
+
+.control-btn:active, #render-text-btn:active {
+    transform: translateY(0);
+}
+
+.control-btn.active {
+    background: linear-gradient(135deg, var(--accent), var(--accent-bright));
+    color: var(--bg-darker);
+    box-shadow: 0 0 30px var(--accent);
+}
+
+/* Stats */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.stat-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background: rgba(0, 255, 136, 0.05);
+    border-left: 3px solid var(--accent);
+    border-radius: 4px;
+}
+
+.stat-label {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.stat-value {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--accent-bright);
+    font-family: 'Courier New', monospace;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 2px solid var(--border-color);
+    color: var(--text-secondary);
+}
+
+.footer p {
+    margin: 0.5rem 0;
+}
+
+.subtitle {
+    font-size: 0.9rem;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    text-shadow: 0 0 10px var(--accent);
+}
+
+/* Animations */
+@keyframes pulse-led {
+    0% {
+        box-shadow: 0 0 15px var(--led-on), inset 0 0 5px rgba(255, 255, 255, 0.3);
+    }
+    50% {
+        box-shadow: 0 0 30px var(--led-on), 0 0 50px var(--accent), inset 0 0 5px rgba(255, 255, 255, 0.5);
+    }
+    100% {
+        box-shadow: 0 0 15px var(--led-on), inset 0 0 5px rgba(255, 255, 255, 0.3);
+    }
+}
+
+@keyframes glow-in {
+    from {
+        opacity: 0;
+        text-shadow: 0 0 0px var(--accent);
+    }
+    to {
+        opacity: 1;
+        text-shadow: 0 0 20px var(--accent), 0 0 40px var(--accent);
+    }
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        padding: 1rem;
+    }
+
+    .led-logo h1 {
+        font-size: 1.8rem;
+    }
+
+    .button-group {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dot-grid {
+        grid-template-columns: repeat(12, 1fr);
+        gap: 6px;
+        padding: 1rem;
+    }
+
+    .led {
+        width: 16px;
+        height: 16px;
+    }
+
+    #text-input {
+        width: 100%;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .dot-grid {
+        grid-template-columns: repeat(8, 1fr);
+        gap: 4px;
+        padding: 0.5rem;
+    }
+
+    .led {
+        width: 12px;
+        height: 12px;
+    }
+
+    .button-group {
+        grid-template-columns: 1fr;
+    }
+
+    h2 {
+        font-size: 1.2rem;
+    }
+
+    .led-logo h1 {
+        font-size: 1.5rem;
+    }
+}

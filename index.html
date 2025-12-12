@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evrything AI - LED Grid Interface</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header with LED logo -->
+        <header class="header">
+            <div class="led-logo">
+                <div class="dot-grid" id="logo-grid"></div>
+                <h1>Evrything AI</h1>
+            </div>
+        </header>
+
+        <!-- Main LED Grid Display -->
+        <main class="main-content">
+            <section class="led-display">
+                <h2>LED Grid Display</h2>
+                <div class="grid-container">
+                    <div class="dot-grid" id="main-grid"></div>
+                </div>
+            </section>
+
+            <!-- Pattern Controls -->
+            <section class="controls">
+                <h2>Pattern Controls</h2>
+                <div class="button-group">
+                    <button class="control-btn" data-pattern="pulse">Pulse</button>
+                    <button class="control-btn" data-pattern="wave">Wave</button>
+                    <button class="control-btn" data-pattern="spiral">Spiral</button>
+                    <button class="control-btn" data-pattern="random">Random</button>
+                    <button class="control-btn" data-pattern="checkerboard">Checkerboard</button>
+                    <button class="control-btn" data-pattern="clear">Clear</button>
+                </div>
+            </section>
+
+            <!-- Text Display Grid -->
+            <section class="text-display">
+                <h2>Text Rendering</h2>
+                <div class="grid-container">
+                    <div class="dot-grid" id="text-grid"></div>
+                </div>
+                <div class="text-input-group">
+                    <input type="text" id="text-input" placeholder="Enter text (max 8 chars)" maxlength="8" value="AI">
+                    <button id="render-text-btn">Render Text</button>
+                </div>
+            </section>
+
+            <!-- Stats -->
+            <section class="stats">
+                <div class="stat-item">
+                    <span class="stat-label">Active LEDs:</span>
+                    <span class="stat-value" id="active-count">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Grid Size:</span>
+                    <span class="stat-value" id="grid-size">16x16</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Pattern:</span>
+                    <span class="stat-value" id="current-pattern">None</span>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Evrything AI - LED Dot Grid Interface</p>
+            <p class="subtitle">Illuminating Intelligence</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
